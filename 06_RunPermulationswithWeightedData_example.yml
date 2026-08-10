@@ -1,0 +1,14 @@
+# Example configuration for weighted RER permulation analysis
+# Copy this file and replace placeholders with dataset-specific values.
+
+r_script: /path/to/RERConverge/06_RunPermulationswithWeightedData.R
+
+input:
+  weighted_correlations_csv: /path/to/RERConverge/DATASET_STANDARD/DATASET_STANDARD_cavefish_weighted_RER_correlations.csv
+
+  permulations_rds: /path/to/RERConverge/DATASET_STANDARD/DATASET_STANDARD_cavefish_N_CC_permulations.rds
+
+output:
+  raw_output_rds: /path/to/RERConverge/DATASET_STANDARD/DATASET_STANDARD_weighted_permpvalcor_RAW_output.rds
+
+  final_output_csv: /path/to/RERConverge/DATASET_STANDARD/DATASET_STANDARD_cavefish_weighted_N_CC_permulations_adjPvals.csv

@@ -32,3 +32,8 @@
 !05_Run_RER_after_build_and_fix_toytrees.R
 !05_Run_RER_after_build_and_fix_toytrees.sh
 !05_Run_RER_after_build_and_fix_toytrees_example.yml
+
+#Step 6
+!06_RunPermulationswithWeightedData.R
+!06_RunPermulationswithWeightedData.sh
+!06_RunPermulationswithWeightedData_example.yml
