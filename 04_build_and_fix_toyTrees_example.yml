@@ -1,0 +1,16 @@
+# Example configuration for 04_build_and_fix_toyTrees
+# Copy this file and replace placeholders with dataset-specific values.
+
+r_script: /path/to/RERConverge/04_build_and_fix_toyTrees.R
+
+gene_tree_file: /path/to/RERConverge/RERconverge_DATASET_gene_trees_species_PRUNEDSET.trees
+
+raw_toytrees_rds: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_toyTrees_species_PRUNEDSET_unfixed.rds
+
+fixed_toytrees_rds: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_toyTrees_species_PRUNEDSET_fixedPseudoroots.rds
+
+status_csv: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_tree_pseudoroot_status.csv
+
+fix_summary_csv: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_pseudoroot_fix_summary.csv
+
+bad_names_txt: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_pseudoroot_bad_tree_names.txt

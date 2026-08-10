@@ -1,0 +1,13 @@
+# Example configuration for 03_PruneGeneTreesToSharedCoverageSpecies
+# Copy this file and replace placeholders with dataset-specific values.
+
+dataset: DATASET_NAME
+
+rer_dir: /path/to/RERConverge
+
+input:
+  gene_tree_file: RERconverge_DATASET_gene_trees.trees
+  species_list_file: SpeciesCoverageResults_DATASET/RecommendedSpeciesSet_N_species_min_M_genes.txt
+
+output:
+  pruned_tree_file: RERconverge_DATASET_gene_trees_species_PRUNEDSET.trees

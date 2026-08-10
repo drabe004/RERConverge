@@ -1,0 +1,34 @@
+# Ignore everything in this directory
+*
+
+# Keep this .gitignore
+!.gitignore
+
+# Keep README
+!README.md
+!LISENCE
+
+# Step 1
+!01_CondenseIntoOneTreesFile.py
+!01_CondenseIntoOneTreesFile.sh
+!01_CondenseIntoOneTreesFile_example.yml
+
+# Step 2
+!02_FindSharedSpeciesCoverage.R
+!02_FindSharedSpeciesCoverage.sh
+!02_FindSharedSpeciesCoverage_example.yml
+
+# Step 3
+!03_PruneGeneTreesToSharedCoverageSpecies.R
+!03_PruneGeneTreesToSharedCoverageSpecies.sh
+!03_PruneGeneTreesToSharedCoverageSpecies_example.yml
+
+# Step 4
+!04_build_and_fix_toyTrees.R
+!04_build_and_fix_toyTrees.sh
+!04_build_and_fix_toyTrees_example.yml
+
+# Step 5
+!05_Run_RER_after_build_and_fix_toytrees.R
+!05_Run_RER_after_build_and_fix_toytrees.sh
+!05_Run_RER_after_build_and_fix_toytrees_example.yml

@@ -1,0 +1,15 @@
+# Example configuration for 02_FindSharedSpeciesCoverage
+# Copy this file and replace placeholders with dataset-specific values.
+
+dataset: DATASET_NAME
+
+rer_dir: /path/to/RERConverge
+
+input:
+  gene_tree_file: RERconverge_DATASET_gene_trees.trees
+
+output:
+  dir: /path/to/RERConverge/SpeciesCoverageResults_DATASET
+
+parameters:
+  min_complete_genes: 20

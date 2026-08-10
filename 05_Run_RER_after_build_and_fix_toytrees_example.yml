@@ -1,0 +1,21 @@
+# Example configuration for 05_Run_RER_after_build_and_fix_toytrees
+# Copy this file and replace placeholders with dataset-specific values.
+
+r_script: /path/to/RERConverge/05_Run_RER_after_build_and_fix_toytrees.R
+
+dataset:
+  label: DATASET_STANDARD
+
+input:
+  fixed_toytrees_rds: /path/to/RERConverge/DATASET_BuildAndFixToyTrees_Output/DATASET_toyTrees_species_PRUNEDSET_fixedPseudoroots.rds
+
+output:
+  dir: /path/to/RERConverge/DATASET_STANDARD
+
+analysis:
+  min_sp: 50
+  min_pos: 5
+
+permulations:
+  n: 10000
+  seed: 12345
