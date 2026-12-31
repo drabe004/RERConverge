@@ -4,10 +4,21 @@ This directory contains the RERconverge workflow used to test for convergent evo
 
 The pipeline is designed to apply the same analysis workflow to multiple gene-tree datasets. Dataset-specific paths, filenames, and run settings are stored in private YAML configuration files rather than hard-coded in the analysis scripts.
 
+## Cavefish master trees
+
+Each directory contains the rooted RERconverge master tree in Newick format, its exact tip labels (one per line), and a PDF highlighting the cavefishes.
+
+| Orthology dataset | Total taxa | Cavefishes | Background taxa |
+| --- | ---: | ---: | ---: |
+| [Permissive](Master_Trees/Permissive/) | 99 | 13 | 86 |
+| [Conservative](Master_Trees/Conservative/) | 100 | 12 | 88 |
+
+These files come from the standard analyses. Steps 2–4 select the species separately for each dataset and estimate master-tree branch lengths using genes present in every retained species. Individual genes with incomplete coverage can then be tested. The two datasets share 95 taxa, including 12 cavefishes.
+
 ## Pipeline Overview
 
 ```text
-Species-constrained IQ-TREE gene trees
+0. Estimate branch lengths on fixed gene-specific trees with IQ-TREE
             |
             v
 1. Condense gene trees into one multi-tree file
@@ -26,6 +37,16 @@ Species-constrained IQ-TREE gene trees
 5. Calculate RERs and test association
    with cavefish evolution
 ```
+
+---
+
+# 0. Estimate branch lengths with IQ-TREE
+
+[00_IQTREE_fixed_topology.sh](00_IQTREE_fixed_topology.sh) is a reusable Slurm example adapted from the original array jobs. If you already have the IQ-TREE outputs, start at Step 1.
+
+For each dataset, supply the protein alignments translated from the HyPhy codon alignments and the corresponding fixed trees from `HF_Trees`. Each entry in `protein_alignments.list` must be a filename ending in `.translated.faa`. For example, `gene.translated.faa` is paired with `gene.tre`. The tree and alignment must contain the same taxa. The script expects an existing tree for each gene.
+
+IQ-TREE 2.1.2 estimates branch lengths using LG+G4 with the supplied topology fixed (`-te`) and retains identical sequences (`-keep-ident`). Follow the submission example in the script, adapting the module, email and Slurm settings to your system. Use the resulting `IQTREE_Species_Constrained_Topology` directory as `input.tree_dir` in Step 1.
 
 ---
 
@@ -276,9 +297,15 @@ The current standard analysis uses 10,000 permulations.
 
 ---
 
+# 6. Calculate adjusted P values for the weighted analysis
+
+[06_RunPermulationswithWeightedData.R](06_RunPermulationswithWeightedData.R) uses the weighted correlations and saved permulations to calculate empirical P values and apply the Benjamini–Hochberg correction. The standard analysis settings were `min.sp = 50`, `min.pos = 5` and 10,000 permulations. See the [Step 5 example](05_Run_RER_after_build_and_fix_toytrees_example.yml) and [Step 6 example](06_RunPermulationswithWeightedData_example.yml).
+
+---
+
 # Configuration
 
-Each pipeline stage is controlled by a YAML configuration file supplied to the corresponding SLURM wrapper.
+Each stage from Step 1 onward is controlled by a YAML configuration file supplied to the corresponding SLURM wrapper.
 
 The general architecture is:
 
@@ -311,6 +338,8 @@ The YAML configuration controls the appropriate input paths, output paths, datas
 The shared pipeline code consists of:
 
 ```text
+00_IQTREE_fixed_topology.sh
+
 01_CondenseIntoOneTreesFile.py
 01_CondenseIntoOneTreesFile.sh
 
@@ -326,6 +355,9 @@ The shared pipeline code consists of:
 05_Run_RER_after_build_and_fix_toytrees.R
 05_Run_RER_after_build_and_fix_toytrees.sh
 
+06_RunPermulationswithWeightedData.R
+06_RunPermulationswithWeightedData.sh
+
 README.md
 ```
 
@@ -336,7 +368,7 @@ Dataset-specific YAML configuration files are intentionally not tracked in the r
 # Complete Workflow
 
 ```text
-Species-constrained IQ-TREE gene trees
+00_IQTREE_fixed_topology.sh
         |
         v
 01_CondenseIntoOneTreesFile
@@ -376,5 +408,5 @@ Corrected toyTrees object
         +-- phylogenetic permulations
         |
         v
-RERconverge cavefish results
+06_RunPermulationswithWeightedData (weighted results)
 ```

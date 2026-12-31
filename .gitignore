@@ -8,6 +8,15 @@
 !README.md
 !LISENCE
 
+# Step 0 and published master trees
+!00_IQTREE_fixed_topology.sh
+!Master_Trees/
+!Master_Trees/Permissive/
+!Master_Trees/Conservative/
+!Master_Trees/*/MasterTree.tre
+!Master_Trees/*/Species_List.txt
+!Master_Trees/*/MasterTree_CavefishHighlighted.pdf
+
 # Step 1
 !01_CondenseIntoOneTreesFile.py
 !01_CondenseIntoOneTreesFile.sh
